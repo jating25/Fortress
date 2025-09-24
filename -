@@ -1,0 +1,5 @@
+eliteunfolded.com (FQDN) --> mx_record --> mx1.hostinger.com (FQDN)
+eliteunfolded.com (FQDN) --> mx_record --> mx2.hostinger.com (FQDN)
+eliteunfolded.com (FQDN) --> ns_record --> ns1.dns-parking.com (FQDN)
+eliteunfolded.com (FQDN) --> ns_record --> ns2.dns-parking.com (FQDN)
+www.eliteunfolded.com (FQDN) --> cname_record --> eliteunfolded.com (FQDN)
