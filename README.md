@@ -1,84 +1,120 @@
 # Fortress v1.0
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Fortress Banner](https://img.shields.io/badge/Fortress-v1.0-blue)
 
-Fortress is a **professional recon and vulnerability scanner** written in Python. It combines multiple tools and modules to perform a comprehensive security assessment of a target domain or IP. Perfect for ethical hackers, security researchers, and penetration testers.
+Fortress is a professional **Reconnaissance and Vulnerability Scanner** written in Python.  
+It combines multiple OSINT, network, and web scanning tools into a single workflow for ethical hacking and penetration testing.
 
 ---
 
 ## Features
 
-- **Nmap port scanning** with optional aggressive mode
-- **Nikto web scanning** for common vulnerabilities
-- **Shodan lookup** for OSINT and exposed services
-- **Subdomain enumeration** via Amass
-- **Directory fuzzing** to discover hidden paths
-- **Full scan option** to run all modules automatically
-- **JSON reports** for each module for further analysis
-- **CLI-friendly** output with color-coded summaries
+- **Nmap Port Scan**  
+  TCP/UDP port enumeration with optional aggressive scanning.
+  
+- **Nikto Web Scan**  
+  Automated web server scanning for vulnerabilities.
+
+- **Shodan Lookup**  
+  Gather information about hosts using the Shodan API.
+
+- **IPInfo Lookup**  
+  Free IP geolocation, ASN, ISP, and host information.
+
+- **Amass Subdomain Enumeration**  
+  Discover subdomains of a target domain.
+
+- **Directory Fuzzing (DirFuzz)**  
+  Identify hidden directories and endpoints on web servers.
+
+- **Full Scan Mode**  
+  Run all available modules at once for a comprehensive report.
 
 ---
 
 ## Installation
 
 1. Clone the repository:
-   ```bash
-   git clone https://github.com/jating25/fortress.git
-   cd fortress
+
+```bash
+git clone https://github.com/jating25/Fortress.git
+cd Fortress
+
 ```
 2. Install dependencies:
+
+```bash
+pip install -r requirements.txt
 ```
-pip3 install -r requirements.txt
+3. Make sure external tools are installed for full functionality:
+
+Nmap
+
+Nikto
+
+Amass
+
+Python 3.10+ recommended
+
+Usage
+Single Module
+
+Run a specific module against a target:
+```bash
+python3 scanner.py target.com --nmap
+python3 scanner.py target.com --nikto
+python3 scanner.py target.com --shodan
+python3 scanner.py 8.8.8.8 --ipinfo
+python3 scanner.py target.com --subdomain
+python3 scanner.py target.com --dirfuzz
+
 ```
-3. Ensure external tools are installed for full functionality:
 
-.Nmap:https://nmap.org/download.html
-.Nikto:https://cirt.net/Nikto2
-.Amass:https://github.com/OWASP/Amass
+Full Scan
 
-4. Usage:
+Run all modules at once:
 ```
-python3 scanner.py <target> [options]
+
+```bash
+python3 scanner.py target.com --full
+
 
 ```
-Options:
-Flag	Description
---nmap	Run Nmap port scan
---nikto	Run Nikto web scan
---shodan	Run Shodan lookup
---subdomain	Run Amass subdomain enumeration
---dirfuzz	Run directory fuzzing
---aggressive	Use aggressive Nmap scan
---full	Run all modules automatically
+Aggressive Nmap Scan
 
-Reports
+```bash
+python3 scanner.py target.com --nmap --aggressive
 
-All scan outputs are saved in the reports/<target> directory.
+```
+Output
 
-Each module generates a separate JSON file.
+All reports are saved in the reports/<target_name>/ directory.
 
-A combined fortress.json is generated when using the full scan.
+Each module generates a JSON report:
 
-License
+```bash
 
-This project is licensed under the MIT License. See LICENSE
- for details.
+reports/target_com/
+├─ target_com.nmap.json
+├─ target_com.nikto.json
+├─ target_com.shodan.json
+├─ target_com.ipinfo.json
+├─ target_com.amass.json
+├─ target_com.dirfuzz.json
+└─ fortress.json  (combined report for full scan)
+```
+Disclaimer
 
-⚠ Important Notes
-
-Only scan systems you have explicit permission to test. Unauthorized scanning is illegal.
-
-Shodan lookup requires an API key (set in modules/osint.py).
-
-Directory fuzzing uses the common_dirs.txt wordlist (included).
-
-
-🤝 Contributing
-
-Contributions, bug reports, and feature requests are welcome. Please submit a pull request or open an issue.
+⚠️ Fortress is for authorized testing only.
+Do not use this tool against targets you do not have explicit permission to scan.
+Unauthorized scanning is illegal and unethical.
 
 Author
 
 Jatin Garg
 
 LinkedIn: https://www.linkedin.com/in/jatin-garg-0795ab317
+
+GitHub: https://github.com/jating25
+
+

@@ -4,6 +4,7 @@ from colorama import Fore, Style, init
 init(autoreset=True)
 
 from modules import port_scan, web_scan, osint, subdomain, dir_fuzz, utils
+from modules import ipinfo_lookup
 
 print(utils.BANNER)
 
@@ -15,6 +16,7 @@ def main():
     parser.add_argument("--nmap", action="store_true", help="Run Nmap port scan")
     parser.add_argument("--nikto", action="store_true", help="Run Nikto web scan")
     parser.add_argument("--shodan", action="store_true", help="Run Shodan lookup")
+    parser.add_argument("--ipinfo", action="store_true", help="Run IPInfo free lookup")
     parser.add_argument("--subdomain", action="store_true", help="Run Amass subdomain scan")
     parser.add_argument("--aggressive", action="store_true", help="Run aggressive Nmap scan")
     parser.add_argument("--dirfuzz", action="store_true", help="Run directory fuzzing")
@@ -28,9 +30,8 @@ def main():
 
     combined_report = {"author": "Jatin Garg", "target": target, "modules": {}}
 
-    # Determine which modules to run
-    modules_to_run = ["nmap", "nikto", "shodan", "subdomain", "dirfuzz"] if args.full else [
-        m for m in ["nmap","nikto","shodan","subdomain","dirfuzz"] if getattr(args, m)
+    modules_to_run = ["nmap", "nikto", "shodan", "ipinfo", "subdomain", "dirfuzz"] if args.full else [
+        m for m in ["nmap","nikto","shodan","ipinfo","subdomain","dirfuzz"] if getattr(args, m)
     ]
 
     # ---------- Nmap ----------
@@ -54,14 +55,7 @@ def main():
         except Exception as e:
             nikto_res = {"error": str(e)}
             print(f"{Fore.RED}[!] Nikto failed: {e}")
-        # Always print readable CLI output
-        if "error" in nikto_res:
-            print(f"{Fore.RED}[!] Nikto scan error: {nikto_res['error']}{Style.RESET_ALL}")
-            if "raw" in nikto_res:
-                print(f"{Fore.CYAN}[Nikto] CLI output (partial):\n{nikto_res['raw'][:2000]}{Style.RESET_ALL}")
-        else:
-            print(f"{Fore.CYAN}[Nikto] CLI output:{Style.RESET_ALL}")
-            print(nikto_res.get("raw_output", "No output"))
+        utils.print_nikto_summary(nikto_res)
         filename = "nikto.json" if args.full else f"{safe_name}.nikto.json"
         utils.save_report(nikto_res, os.path.join(reports_dir, filename))
         combined_report["modules"]["nikto"] = nikto_res
@@ -78,6 +72,19 @@ def main():
         filename = "shodan.json" if args.full else f"{safe_name}.shodan.json"
         utils.save_report(shodan_res, os.path.join(reports_dir, filename))
         combined_report["modules"]["shodan"] = shodan_res
+
+    # ---------- IPInfo ----------
+    if "ipinfo" in modules_to_run:
+        print(f"\n[+] Running IPInfo lookup for {target}")
+        try:
+            ipinfo_res = ipinfo_lookup.ipinfo_lookup(target)
+        except Exception as e:
+            ipinfo_res = {"error": str(e)}
+            print(f"{Fore.RED}[!] IPInfo lookup failed: {e}")
+        utils.print_shodan_summary(ipinfo_res)
+        filename = "ipinfo.json" if args.full else f"{safe_name}.ipinfo.json"
+        utils.save_report(ipinfo_res, os.path.join(reports_dir, filename))
+        combined_report["modules"]["ipinfo"] = ipinfo_res
 
     # ---------- Amass ----------
     if "subdomain" in modules_to_run:
@@ -117,3 +124,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

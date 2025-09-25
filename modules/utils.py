@@ -1,4 +1,4 @@
-# utils.py
+# modules/utils.py
 import os, json
 from colorama import Fore, Style, init
 
@@ -79,11 +79,11 @@ def print_nikto_summary(nikto_data):
 
 def print_shodan_summary(shodan_data):
     if not shodan_data:
-        print(f"{Fore.YELLOW}[Shodan] No data.")
+        print(f"{Fore.YELLOW}[Shodan/IPInfo] No data.")
         return
 
     if "error" in shodan_data:
-        print(f"{Fore.RED}[!] Shodan error: {shodan_data['error']}{Style.RESET_ALL}")
+        print(f"{Fore.RED}[!] Shodan/IPInfo error: {shodan_data['error']}{Style.RESET_ALL}")
         return
 
     ip = shodan_data.get("ip", "(unknown)")
@@ -93,14 +93,17 @@ def print_shodan_summary(shodan_data):
     hostnames = shodan_data.get("hostnames", [])
     asn = shodan_data.get("asn") or "N/A"
     isp = shodan_data.get("isp") or "N/A"
-    country = shodan_data.get("country_name") or "N/A"
+    country = shodan_data.get("country") or "N/A"
+    city = shodan_data.get("city") or ""
+    region = shodan_data.get("region") or ""
 
-    print(f"{Fore.CYAN}[Shodan] Target Summary{Style.RESET_ALL}")
+    print(f"{Fore.CYAN}[Shodan/IPInfo] Target Summary{Style.RESET_ALL}")
     print(f"  {Fore.YELLOW}IP:{Style.RESET_ALL} {ip}")
     print(f"  {Fore.YELLOW}Org:{Style.RESET_ALL} {org}")
     print(f"  {Fore.YELLOW}ASN:{Style.RESET_ALL} {asn}")
     print(f"  {Fore.YELLOW}ISP:{Style.RESET_ALL} {isp}")
     print(f"  {Fore.YELLOW}Country:{Style.RESET_ALL} {country}")
+    print(f"  {Fore.YELLOW}City/Region:{Style.RESET_ALL} {city}/{region}")
     print(f"  {Fore.YELLOW}OS:{Style.RESET_ALL} {os_}")
     print(f"  {Fore.YELLOW}Open Ports ({len(ports)}):{Style.RESET_ALL} {ports}")
     if hostnames:
@@ -127,3 +130,4 @@ def print_dir_fuzz_summary(df_data):
         print(f"  {Fore.GREEN}{p}{Style.RESET_ALL}")
     if len(found) > 50:
         print(f"  ... and {len(found)-50} more paths")
+
